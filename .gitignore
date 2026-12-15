@@ -1,0 +1,13 @@
+/.runtime/
+/.venv-win/
+/.venv/
+/.cache/
+/.vscode/
+__pycache__/
+*.py[cod]
+*.stage
+*.log
+.env
+.env.*
+Thumbs.db
+.DS_Store

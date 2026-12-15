@@ -1,0 +1,37 @@
+{
+  "provenance": {
+    "split_fingerprint": "7d3c87f79af51e72e49d2e6e40dd982e0b3c6e62ed1740a8e75117c649ce5509",
+    "retrieval_bank": "f63b4cc1c8e5c97201e9d58b40d12a9dd4af80b732908f34d8b8af63fb1e8ffc",
+    "clip_model": "openai/clip-vit-base-patch32",
+    "clip_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "top_k": 5
+  },
+  "validation_CIDEr": 0.8901133822513989,
+  "seed_summary": {
+    "joint": {
+      "metrics": {
+        "CIDEr": {
+          "mean": 0.8928566787039752
+        }
+      }
+    },
+    "visual": {
+      "metrics": {
+        "CIDEr": {
+          "mean": 0.8575019153678375
+        }
+      }
+    }
+  },
+  "sha256": {
+    "bus.jpg": "727a44b8a46c6fec14366e37e96b931c6b5decae0f118ded8864b7f0644e2806",
+    "captions.json": "5c95b8e88bef3b722192d4950f9a545b89c1d92dd926c0cbea1e11d56ef35d47",
+    "embeddings.npy": "a7f890adb684fd150cb2297bd82aeb6ecd6f33217245d5418258fdc6ced02380",
+    "flowers.jpg": "72926b28bcc3fc8f4772b7772af87a5800ded5d8882847ed21ff7aad7334366a",
+    "joint.pt": "0f4943a8061e5f0058919a7a9d99ab3249e28a8f3fdc7eac03587846f569babe",
+    "visual_only.pt": "9ceb6b33f887f3b24b1788f4759a26a87d61656f7a5b25605bbe2cfaf168b07e",
+    "clip/config.json": "0bb3f60af576ed29ed022cb6443fe96890a3c0a0c04d2d883e62999ef6f2baae",
+    "clip/model.safetensors": "5a02bdb0437827d26e06fc21a8d5a963fa718fcc83619929f7912a3821018c5e",
+    "clip/preprocessor_config.json": "910e70b3956ac9879ebc90b22fb3bc8a75b6a0677814500101a4c072bd7857bd"
+  }
+}

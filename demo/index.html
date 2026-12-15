@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Caption Studio · Semantic–visual diffusion</title>
+  <link rel="stylesheet" href="/style.css"><script defer src="/visuals.js"></script><script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/" aria-label="Caption Studio home"><span class="brand-icon">✳</span> Caption Studio <span class="lab-label">RESEARCH LAB</span></a><div class="header-right"><span class="university">STEVENS INSTITUTE OF TECHNOLOGY</span><span class="local"><span></span> Local inference</span></div></header>
+  <main>
+    <section class="intro"><div><p class="eyebrow">SEMANTIC–VISUAL DIFFUSION / LIVE EXPLORER</p><h1>Watch an image<br><em>become language.</em></h1><p class="authors">Anil Telaprolu <span>×</span> Likith Kanumuri <span class="author-course">AAI 800-A · Fall 2026</span></p></div><div class="intro-note"><span class="tiny-orbit" aria-hidden="true">◌</span><p>Explore the space between<br>what a model <strong>sees</strong> and what it <strong>says.</strong></p><small>Real model outputs. Every step, made visible.</small></div></section>
+    <section class="live-pipeline" aria-label="Live model processing pipeline"><div class="pipeline-node" data-stage="image"><span>01</span><strong>Image</strong><small>Your input</small></div><i>→</i><div class="pipeline-node" data-stage="clip"><span>02</span><strong>CLIP</strong><small>Visual features</small></div><i>→</i><div class="pipeline-node" data-stage="retrieval"><span>03</span><strong>Retrieval</strong><small>Semantic context</small></div><i>→</i><div class="pipeline-node" data-stage="fusion"><span>04</span><strong>Cross-attention</strong><small>Joint conditioning</small></div><i>→</i><div class="pipeline-node" data-stage="diffusion"><span>05</span><strong>Diffusion</strong><small>Iterative denoising</small></div><i>→</i><div class="pipeline-node" data-stage="caption"><span>06</span><strong>Caption</strong><small>Generated language</small></div></section>
+    <div class="workspace">
+      <section class="panel input-panel" aria-labelledby="input-title">
+        <div class="panel-heading"><h2 id="input-title"><span class="step">01</span> Choose an image</h2><button id="clear" class="text-button" hidden>Clear</button></div>
+        <label id="dropzone" class="dropzone" for="upload"><input id="upload" type="file" accept="image/jpeg,image/png,image/webp"><span id="upload-hint"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="1.5" fill="currentColor"/><path d="m4 17 5-5 4 4 3-3 4 4" stroke="currentColor" stroke-width="1.2"/></svg><strong>Drop your image here</strong><span>or <u>browse files</u></span><small>JPG, PNG or WebP · up to 12 MB / 24 MP</small></span><img id="preview" alt="Selected image preview" hidden></label>
+        <div class="file-meta"><span id="filename">Your image stays on this computer.</span><span id="filesize"></span></div>
+        <div class="sample-row"><span title="Selected examples for the default 10k model">Selected demos</span><div id="samples" class="samples"></div></div>
+        <div class="settings"><label for="model">Captioning model</label><select id="model" disabled><option>Loading saved models…</option></select><label class="checkbox"><input type="checkbox" id="compare" checked><span>Also generate a visual-only caption</span></label><p id="compare-note" class="muted">Compare the same image with and without retrieved semantic context.</p></div>
+        <button id="generate" class="primary" disabled><span>Generate caption</span><span aria-hidden="true">↗</span></button>
+        <p id="status" class="status" role="status" aria-live="polite">Choose an image to get started.</p><p id="error" class="error" role="alert" hidden></p>
+      </section>
+      <section class="panel explorer-panel" aria-labelledby="explorer-title">
+        <div class="panel-heading"><div><p class="eyebrow">INSIDE THE MODEL</p><h2 id="explorer-title">Semantic constellation</h2></div><span id="viz-live" class="badge">Awaiting image</span></div>
+        <div class="space-toolbar"><span>3D embedding projection</span><div><button id="rotate-space" class="text-button" aria-pressed="true">Pause orbit</button><button id="reset-space" class="text-button">Reset view</button></div></div>
+        <div class="space-wrap"><canvas id="semantic-space" tabindex="0" aria-label="Interactive 3D CLIP embedding projection. Drag or use arrow keys to rotate; scroll or use plus and minus to zoom. Retrieved caption details are also listed below."></canvas><div id="space-empty" class="space-empty"><span class="orbital-glyph">✳</span><strong>Your image has a place here.</strong><p>Generate a caption to reveal its connection<br>to the training-caption embedding space.</p></div><div id="space-tooltip" class="space-tooltip" hidden></div><span class="space-hint">DRAG TO ROTATE · SCROLL TO ZOOM</span></div>
+        <div class="space-legend"><span><i class="dot query"></i>Your image</span><span><i class="dot match"></i>Top 5 matches</span><span><i class="dot bank"></i>Training captions</span></div><p id="projection-note" class="projection-note">Coordinates appear after real inference. A 3D projection is a simplified view of the full 512-dimensional CLIP space.</p>
+        <div class="trace-heading"><div><p class="eyebrow">FROM MASKS TO MEANING</p><h3>Watch the caption emerge</h3></div><span id="trace-counter">— / —</span></div>
+        <div id="token-trace" class="token-trace" aria-label="Actual denoising token trace"><span class="trace-placeholder">Denoising steps will appear here.</span></div>
+        <div class="trace-controls"><button id="replay-trace" class="trace-play" disabled aria-label="Replay captured denoising steps">▶ Replay</button><input id="trace-slider" type="range" min="0" max="0" value="0" disabled aria-label="Select denoising step"><span id="trace-state">Waiting</span></div>
+        <p class="trace-note">Actual model token states, with WordPiece subwords. Replay slows recorded steps for inspection; it does not rerun inference.</p>
+      </section>
+      <section class="panel output-panel" aria-labelledby="output-title">
+        <div class="panel-heading"><h2 id="output-title"><span class="step">02</span> Read the scene</h2><span class="badge">12 denoising steps</span></div>
+        <div id="empty" class="empty"><div class="orbit" aria-hidden="true">✳</div><h3>A little context. A clearer caption.</h3><p>Upload a photo or choose a sample.<br>Your generated description will appear here.</p></div>
+        <div id="loading" class="loading" hidden><span class="spinner"></span><h3>Reading your image…</h3><p>Loading visual features, retrieving context,<br>and denoising the caption.</p><small>The first image takes longer while saved models load.</small></div>
+        <div id="result" hidden><div id="captions"></div><div class="result-footer"><span id="timing"></span><div><button id="copy" class="text-button">Copy caption</button><button id="download" class="text-button">Save result ↓</button></div></div><details id="context"><summary>Explore the semantic context <span>5 retrieved descriptions</span></summary><p class="muted">These descriptions were retrieved from training data. They are context for the joint model, not reference answers for your image.</p><ol id="retrieval"></ol></details><p class="result-note">Research model: check the caption against the image. It can miss objects or describe details incorrectly.</p></div>
+        <div class="pipeline" aria-label="Model pipeline"><span>Image features</span><b>+</b><span>Semantic context</span><b>→</b><span>Diffusion caption</span></div>
+      </section>
+    </div>
+    <section class="evidence" aria-labelledby="evidence-title"><div><p class="eyebrow">MEASURED, NOT ESTIMATED</p><h2 id="evidence-title">The research behind the demo</h2><p>Dataset scores describe the saved study. They are not an accuracy percentage or confidence score for your upload.</p></div><div class="metrics"><div><strong id="training-count">10,000</strong><span>training images</span></div><div><strong id="test-score">—</strong><span id="test-label">10k joint / validation CIDEr</span></div><div><strong id="epoch">—</strong><span id="epoch-label">best training epoch</span></div></div><details class="study-details"><summary>Study details and comparison limits</summary><p id="study-description"></p><p id="replication-description"></p><p id="comparison-description"></p></details></section>
+  </main>
+  <footer><span>ANIL TELAPROLU · LIKITH KANUMURI</span><span>Stevens Institute of Technology · AAI 800-A · Semantic–visual diffusion</span><span>Built for exploration.</span></footer>
+</body>
+</html>
